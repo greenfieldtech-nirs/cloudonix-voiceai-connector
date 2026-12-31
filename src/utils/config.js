@@ -7,11 +7,20 @@ const { debugLog } = require('./debug');
 const CONFIG_DIR = path.join(os.homedir(), '.cx-vcc');
 const CONFIG_FILE = path.join(CONFIG_DIR, 'config.yaml');
 
+// The config file holds API keys in cleartext: keep it readable by the owner only.
+const CONFIG_DIR_MODE = 0o700;
+const CONFIG_FILE_MODE = 0o600;
+
 /**
- * Ensure config directory exists
+ * Ensure config directory exists and that it and the config file are owner-only.
+ * The mode options only apply on creation, so existing installs are tightened with chmod.
  */
 function ensureConfigDirExists() {
-  fs.ensureDirSync(CONFIG_DIR);
+  fs.ensureDirSync(CONFIG_DIR, { mode: CONFIG_DIR_MODE });
+  fs.chmodSync(CONFIG_DIR, CONFIG_DIR_MODE);
+  if (fs.existsSync(CONFIG_FILE)) {
+    fs.chmodSync(CONFIG_FILE, CONFIG_FILE_MODE);
+  }
 }
 
 /**
@@ -74,7 +83,7 @@ function getConfig() {
 function saveConfig(config) {
   ensureConfigDirExists();
   const yamlContent = yaml.dump(config, { indent: 2 });
-  fs.writeFileSync(CONFIG_FILE, yamlContent, 'utf8');
+  fs.writeFileSync(CONFIG_FILE, yamlContent, { encoding: 'utf8', mode: CONFIG_FILE_MODE });
 }
 
 /**
