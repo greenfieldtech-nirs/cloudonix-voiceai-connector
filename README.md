@@ -256,36 +256,36 @@ The configuration is stored in YAML format at `~/.cx-vcc/config.yaml` with a str
 ```yaml
 domains:
   example.com:
-    apiKey: XI6057D.............
-    alias: 488633................
-    autoAlias: 488633b..................
-    inboundSipUri: 48863.................
+    apiKey: YOUR_CLOUDONIX_API_KEY
+    alias: YOUR_DOMAIN_ALIAS
+    autoAlias: YOUR_AUTO_ALIAS
+    inboundSipUri: YOUR_INBOUND_SIP_URI
     tenant: self
     vapi:
-      trunkCredentialId: 32b330f7...............
+      trunkCredentialId: YOUR_VAPI_TRUNK_CREDENTIAL_ID
       phoneNumbers:
-        '+12127773456':
-          id: 682ce050-................
-          sipUri: sip:+12127773456@sip.vapi.ai
+        '+12025551234':
+          id: YOUR_VAPI_PHONE_NUMBER_ID
+          sipUri: sip:+12025551234@sip.vapi.ai
     retell:
       trunkCredentialId: Not required
       phoneNumbers:
-        '+12127773456':
-          sipUri: sip:+12127773456@5t4n6j0wnrl.sip.livekit.cloud:5060;transport=tcp
+        '+12025551234':
+          sipUri: sip:+12025551234@5t4n6j0wnrl.sip.livekit.cloud:5060;transport=tcp
     elevenlabs:
       trunkCredentialId: trunk-123456789
       phoneNumbers:
-        '+12127773456':
+        '+12025551234':
           id: phone-123456789
-          sipUri: sip:+12127773456@sip.elevenlabs.io
+          sipUri: sip:+12025551234@sip.elevenlabs.io
 vapi:
-  apiKey: aeacb..................
+  apiKey: YOUR_VAPI_API_KEY
   apiUrl: https://api.vapi.ai
 retell:
-  apiKey: key_0..................
+  apiKey: YOUR_RETELL_API_KEY
   apiUrl: https://api.retellai.com
 elevenlabs:
-  apiKey: xi-api-key..................
+  apiKey: YOUR_ELEVENLABS_API_KEY
   # No apiUrl needed when using the official SDK
 
 ```
